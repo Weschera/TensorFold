@@ -78,6 +78,7 @@ pub const cuda_pending = @import("exlr8_records.zig").cuda ++ @import("mhc_cuda_
     @import("exl3_prompt_pending.zig").records ++
     @import("nemotron_draw_records.zig").records ++
     @import("cuda_lane_pending.zig").records ++
+    @import("glm_index_nan_pending.zig").records ++
     @import("moss_image_encoder_records.zig").records ++
     @import("moss_image_decoder_records.zig").records ++
     @import("weight_only_records.zig").cuda ++
