@@ -615,6 +615,7 @@ reports the setting's own value, does not count as logging.
 | `TF_GLM_HEAD_BITS` | release, tool, test | other |
 | `TF_GLM_HOST_CACHE` | release, tool, test | other |
 | `TF_GLM_INDEX_CUDA` | release, tool, test | other |
+| `TF_GLM_INDEX_NAN` | release, tool, test | other |
 | `TF_GLM_INDEX_SPLIT` | release, tool, test | other |
 | `TF_GLM_KDA_DECODE_WIDE` | release, tool, test | other |
 | `TF_GLM_KDA_PAD` | release, tool, test | other |
