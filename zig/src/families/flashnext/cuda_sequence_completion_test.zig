@@ -200,6 +200,7 @@ test "Flash Next completion: cache construction preserves poison capacity and sn
     e.eos = 1;
     e.round_graph = .{};
     e.heads = .full;
+    e.carve = null;
     {
         var seq = try e.newSeq(8);
         defer seq.deinit(t.allocator);
