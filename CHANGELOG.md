@@ -4,6 +4,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- GLM on CUDA: `TF_GLM_PREFILL_TRACE=<prefix>` writes a per-rank JSON ledger of the first cold prompt's stages (request, chunk, norms, dense GEMMs, routed experts, head, exchanges and the paired and MTP bodies), with CUDA-event and wall timings and an additive partition. It is off when unset, adds no waits, and leaves chunk selection and tokens unchanged. `tools/glm_prefill_trace.py` launches a fresh TP=2 pair and checks both ranks' ledgers and the token hashes with the ledger on and off. At shutdown the ledger closes before its stream, so events still in flight can complete. (#5418)
+
 - Caches: KV and state block copies stage through bounded chunks instead of a temporary as large as the whole block set, with the same bytes; a failed allocation mid-copy leaves the source intact, and a read that fails its checks is counted and named.
 
 - Gemma 4 on CUDA: `TF_GEMMA4_ARGMAX_GRAPH` is now on by default: greedy verify rounds take their argmax inside the target graph, with the same kernel over the same logits, so tokens are unchanged; `TF_GEMMA4_ARGMAX_GRAPH=0` restores the per-window launches (#4883).
