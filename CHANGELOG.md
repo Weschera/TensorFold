@@ -70,7 +70,7 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 - Qwen4 CUDA: report exact input-table residency and support explicit BF16 device or mapped-host embedding placement; unset keeps existing row lookup (#6381).
 
-- Qwen4 CUDA: size QSA workspaces and grids to live context, skip score/selection work in dense-only calls, and retain full-context admission bounds (#6557).
+- Qwen4 CUDA: size QSA workspaces and grids to live context, skip score/selection work in dense-only calls, and retain full-context admission bounds (#6732, refs #6557).
 
 - serve and info: accept `REPO@REVISION` (a full commit SHA pins only its own snapshot) and serve a snapshot-only cache without refs/main. Thanks @joshuaswarren (#6614, #6390).
 
