@@ -19,6 +19,7 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - `tensorfold tune`: a knob catalog, an exactness-gated sweep runner and per-device profiles (no device probe yet).
 
 - `tensorfold pull`: expand intermediate DNS lookup queues to 128 slots and close the queue on timeout cancellation so multi-address CDN hosts (16+ records) no longer deadlock (#6748, fixes #6716).
+- tests: a forced-path sweep for Qwen3.5/Qwen3.8 and Inkling 2. Every registered setting that selects a kernel or path is in one generated table (`docs/forced-path-sweep.md`: 104 switches, 177 alternatives) with its default, its alternatives and whether tokens must stay equal; `zig build test-forced-path-host` checks the table and seeded host outputs without a device, and the `device-FAMILY-BACKEND` steps compare each alternative's token ids with the default on a GPU. Settings main gained since the table was written are classified too (`TF_QWEN_BYTEHINGE_EMBED`, `TF_QWEN_INT8_TILES`, `TF_QWEN_LAZY_SAVE`, `TF_QWEN_PROMPT_COOP`, `TF_INKLING2_COMMIT_VISITS`, `TF_INKLING2_PREFILL_CHUNKS`, `TF_INKLING2_RELBIAS`, `TF_INK2_GPU_TOKENS`); their device arms have not run yet. No serving default changes (#5678).
 
 - serve: spill prompt states to SSD by default where the family keeps an exact image (#6436). Thanks to @joshuaswarren.
 
