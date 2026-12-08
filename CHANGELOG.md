@@ -4,6 +4,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- Preserve unread KV capacity during cache allocation, reset and rollback while keeping live rows and fixed-state initialization exact (#4517).
+
 - Qwen3.8 on CUDA: `TF_Q35_GROUP_PROJ=1` also launches the NVFP4 gate and up projections of 17-128-row verification windows as one grouped kernel, each member keeping its own tiles, scales and K order; the switch is off by default and unset keeps separate launches.
 
 - Inkling 2 on CUDA: on SM120 GPUs, the two full BF16 prompt projections (2304 to 3072 and 3072 to 2304) at 2,048-row chunks use a 64x16-tile row-dot kernel with the staged kernel's rounding and summation order; other GPUs, shapes and decode keep their kernels, and its compiler usage records stay pending until an SM120 run of the fixed source (#6391).
@@ -362,7 +364,6 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - speculative: add budget-bounded comb speculative tree planner (#6764)
 
 - Qwen3.5 CUDA: opt-in wide decode attention merge with one thread per head value (`TF_QWEN_MERGE_WIDE=1`, off by default) and full 8-32 head / 1-128 row contract coverage (#6185). Thanks @jojomondag.
-- Preserve unread KV capacity during cache allocation, reset and rollback while keeping live rows and fixed-state initialization exact (#4517).
 
 - GLM on Metal: `TF_GLM_DFLASH_MAX_CTX` sets the DFlash2 length cap (default 32768, as before); drafted replies still equal plain ones. Thanks to @spavlenko.
 
